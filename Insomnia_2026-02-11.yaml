@@ -1,0 +1,211 @@
+type: collection.insomnia.rest/5.0
+schema_version: "5.1"
+name: Erajaya Test
+meta:
+  id: wrk_ef6d26ecdf544015a3bb5280dd572f1e
+  created: 1770794395431
+  modified: 1770794395431
+  description: ""
+collection:
+  - url: http://localhost:8080/products
+    name: Add Product
+    meta:
+      id: req_ec0386984cb44db089820459dc6983fb
+      created: 1770794401664
+      modified: 1770795670258
+      isPrivate: false
+      description: ""
+      sortKey: -1770794401664
+    method: POST
+    body:
+      mimeType: application/json
+      text: |-
+        {
+        	"name": "Sepatu",
+        	"sku": "spt",
+        	"qty": 200,
+        	"price": 2000000
+        }
+    headers:
+      - name: Content-Type
+        value: application/json
+      - name: User-Agent
+        value: insomnia/12.3.0
+        description: ""
+        disabled: false
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:8080/products/spt
+    name: Get Product By SKU
+    meta:
+      id: req_7b6119c7af3d4e11a70d3d23af71e22c
+      created: 1770795079889
+      modified: 1770795116048
+      isPrivate: false
+      description: ""
+      sortKey: -1770795079889
+    method: GET
+    headers:
+      - name: User-Agent
+        value: insomnia/12.3.0
+        description: ""
+        disabled: false
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:8080/products/spt
+    name: Delete Product by SKU
+    meta:
+      id: req_4469735a2b604cdc999757eac40ba8ce
+      created: 1770795462596
+      modified: 1770795680077
+      isPrivate: false
+      description: ""
+      sortKey: -1770795462596
+    method: DELETE
+    headers:
+      - name: User-Agent
+        value: insomnia/12.3.0
+        description: ""
+        disabled: false
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:8080/products/spt-white
+    name: Update Product by SKU
+    meta:
+      id: req_4a80267a2f3f4e40a5a1119f89cfbade
+      created: 1770796914257
+      modified: 1770797091587
+      isPrivate: false
+      description: ""
+      sortKey: -1770796914257
+    method: PUT
+    body:
+      mimeType: application/json
+      text: |-
+        {
+        	"name": "Sepatu",
+        	"sku": "spt-white",
+        	"qty": 200,
+        	"price": 2000000
+        }
+    headers:
+      - name: Content-Type
+        value: application/json
+      - name: User-Agent
+        value: insomnia/12.3.0
+        description: ""
+        disabled: false
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:8080/products/spt/purchase
+    name: Purchase Product
+    meta:
+      id: req_411a98b1a1d246e8bbfcf5b8379773b0
+      created: 1770806882450
+      modified: 1770806933205
+      isPrivate: false
+      description: ""
+      sortKey: -1770806882450
+    method: POST
+    body:
+      mimeType: application/json
+      text: |-
+        {
+        	"qty": 10
+        }
+    headers:
+      - name: Content-Type
+        value: application/json
+      - name: User-Agent
+        value: insomnia/12.3.0
+        description: ""
+        disabled: false
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:8080/products
+    name: Search Products
+    meta:
+      id: req_8b31de43916b4701b61b6772f1720cfd
+      created: 1770812346119
+      modified: 1770812737422
+      isPrivate: false
+      description: ""
+      sortKey: -1770812346119
+    method: GET
+    parameters:
+      - name: name
+        value: Sepatu
+        description: ""
+        disabled: false
+      - name: sku
+        value: spt
+        description: ""
+        disabled: false
+      - name: order
+        value: desc
+        description: ""
+        disabled: false
+      - name: page
+        value: "1"
+        description: ""
+        disabled: false
+      - name: page_size
+        value: "10"
+        description: ""
+        disabled: false
+    headers:
+      - name: User-Agent
+        value: insomnia/12.3.0
+        description: ""
+        disabled: false
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+cookieJar:
+  name: Default Jar
+  meta:
+    id: jar_a5bbaa91140bcc91d9a8ccc3ca312843b0b90271
+    created: 1770794395469
+    modified: 1770794395469
+environments:
+  name: Base Environment
+  meta:
+    id: env_a5bbaa91140bcc91d9a8ccc3ca312843b0b90271
+    created: 1770794395467
+    modified: 1770794395467
+    isPrivate: false
