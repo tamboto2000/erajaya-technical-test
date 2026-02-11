@@ -39,6 +39,16 @@ func FailedToBindResponse(ectx *echo.Context, err error) error {
 	return ectx.JSON(http.StatusBadRequest, resp)
 }
 
+func BadRequestResponse(ectx *echo.Context, msg string) error {
+	resp := Response{
+		Status:  StatusFail,
+		Title:   "Bad request",
+		Details: msg,
+	}
+
+	return ectx.JSON(http.StatusBadRequest, resp)
+}
+
 func NotFoundResponse(ectx *echo.Context, msg string) error {
 	resp := Response{
 		Status:  StatusFail,
@@ -77,4 +87,24 @@ func InternalServerErrorResponse(ectx *echo.Context) error {
 	}
 
 	return ectx.JSON(http.StatusInternalServerError, resp)
+}
+
+func ServiceUnavailableResponse(ectx *echo.Context, msg string) error {
+	resp := Response{
+		Status:  StatusFail,
+		Title:   "Service unavailable",
+		Details: msg,
+	}
+
+	return ectx.JSON(http.StatusServiceUnavailable, resp)
+}
+
+func UnprocessableResponse(ectx *echo.Context, msg string) error {
+	resp := Response{
+		Status:  StatusFail,
+		Title:   "Unprocessable",
+		Details: msg,
+	}
+
+	return ectx.JSON(http.StatusUnprocessableEntity, resp)
 }

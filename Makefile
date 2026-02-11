@@ -28,6 +28,19 @@ status: ## Show status of all services
 build:
 	@go build -o erajaya-store ./cmd
 
+# Start all services
+up:
+	@echo "$(COLOR_GREEN)Starting all services...$(COLOR_RESET)"
+	@$(DOCKER_COMPOSE) -f $(COMPOSE_FILE) up -d
+	@echo "$(COLOR_GREEN)✓ All services started$(COLOR_RESET)"
+	@make status
+
+# Stop all services
+down:
+	@echo "$(COLOR_YELLOW)Stopping all services...$(COLOR_RESET)"
+	@$(DOCKER_COMPOSE) -f $(COMPOSE_FILE) down
+	@echo "$(COLOR_GREEN)✓ All services stopped$(COLOR_RESET)"
+
 # Start PostgreSQL container
 up-postgre:
 	@echo "$(COLOR_GREEN)Starting PostgreSQL service...$(COLOR_RESET)"

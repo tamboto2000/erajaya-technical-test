@@ -13,10 +13,10 @@ type Server struct {
 	httpSrv *http.Server
 }
 
-func NewServer(port string, inventoryHlr *InventoryHandler) *Server {
+func NewServer(port string, inventoryHlr *InventoryHandler, storeFrontHlr *StoreFrontHandlers) *Server {
 	router := echo.New()
 
-	Routes(router, inventoryHlr)
+	Routes(router, inventoryHlr, storeFrontHlr)
 
 	httpSrv := &http.Server{
 		Addr:    fmt.Sprintf(":%s", port),

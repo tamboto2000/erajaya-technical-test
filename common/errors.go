@@ -48,3 +48,19 @@ func (notFoundErr NotFoundError) Error() string {
 func NewNotFoundError(msg string) NotFoundError {
 	return NotFoundError{Message: msg}
 }
+
+type OverloadError struct {
+	Message string
+}
+
+func (overloadErr OverloadError) Error() string {
+	if overloadErr.Message == "" {
+		overloadErr.Message = "Process overload"
+	}
+
+	return overloadErr.Message
+}
+
+func NewOverloadError(msg string) OverloadError {
+	return OverloadError{Message: msg}
+}

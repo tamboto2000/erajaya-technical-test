@@ -9,3 +9,7 @@ type ProductModelBase struct {
 
 type CreateProductRequest = ProductModelBase
 type UpdateProductRequest = ProductModelBase
+
+type PurchaseRequest struct {
+	QTY int `json:"qty"`
+}

@@ -114,7 +114,7 @@ func (repo *ProductRepository) UpdateBySKU(ctx context.Context, sku string, prod
 }
 
 func (repo *ProductRepository) ReduceStockBySKU(ctx context.Context, sku string, reduceBy int) error {
-	q := `UPDATE products SET qty = qty - $1, updated_at = CURRENT_TIMESTAMP() WHERE sku = $2 AND deleted_at IS NULL`
+	q := `UPDATE products SET qty = qty - $1, updated_at = CURRENT_TIMESTAMP WHERE sku = $2 AND deleted_at IS NULL`
 	_, err := repo.db.ExecContext(ctx, q, reduceBy, sku)
 
 	return err

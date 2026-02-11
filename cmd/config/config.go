@@ -30,9 +30,15 @@ func (db Database) ConnStr() string {
 	)
 }
 
+type Redis struct {
+	Host string `env:"REDIS_HOST"`
+	Port string `env:"REDIS_PORT"`
+}
+
 type Config struct {
 	HTTPPort string `env:"HTTP_PORT"`
 	Database
+	Redis
 }
 
 func loadConfigError(err error) error {

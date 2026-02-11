@@ -21,6 +21,8 @@ type Product struct {
 }
 
 var ErrorStockIsEmpty = errors.New("stock is empty")
+var ErrorInvalidQTY = errors.New("quantity must be greater than 0")
+var ErrorQTYLargerThanStock = errors.New("stock can not keep up with requested quantity")
 
 func NewProduct(sku string, name string, qty int, price float64) (Product, error) {
 	validate := valgo.Is(
@@ -116,6 +118,10 @@ func (proMgr *ProductManager) UpdateBySKU(ctx context.Context, sku, newSku, name
 }
 
 func (prodMgr *ProductManager) ReduceStockBySKU(ctx context.Context, sku string, reduceBy int) error {
+	if reduceBy <= 0 {
+		return ErrorInvalidQTY
+	}
+
 	product, err := prodMgr.BySKU(ctx, sku)
 	if err != nil {
 		return err
@@ -123,6 +129,10 @@ func (prodMgr *ProductManager) ReduceStockBySKU(ctx context.Context, sku string,
 
 	if product.QTY == 0 {
 		return ErrorStockIsEmpty
+	}
+
+	if reduceBy > product.QTY {
+		return ErrorQTYLargerThanStock
 	}
 
 	return prodMgr.productRepo.ReduceStockBySKU(ctx, sku, reduceBy)
