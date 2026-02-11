@@ -20,6 +20,14 @@ type Product struct {
 	UpdatedAt time.Time `json:"updated_at" db:"updated_at"`
 }
 
+type ProductPaginateFilter struct {
+	Page     int    `query:"page"`
+	PageSize int    `query:"page_size"`
+	SKU      string `query:"sku"`
+	Name     string `query:"name"`
+	Order    string `query:"order"`
+}
+
 var ErrorStockIsEmpty = errors.New("stock is empty")
 var ErrorInvalidQTY = errors.New("quantity must be greater than 0")
 var ErrorQTYLargerThanStock = errors.New("stock can not keep up with requested quantity")
@@ -69,6 +77,7 @@ type ProductRepository interface {
 	DeleteBySKU(ctx context.Context, sku string) error
 	UpdateBySKU(ctx context.Context, sku string, product Product) error
 	ReduceStockBySKU(ctx context.Context, sku string, reduceBy int) error
+	Paginate(ctx context.Context, filter ProductPaginateFilter) ([]Product, error)
 }
 
 type ProductManager struct {
@@ -136,4 +145,16 @@ func (prodMgr *ProductManager) ReduceStockBySKU(ctx context.Context, sku string,
 	}
 
 	return prodMgr.productRepo.ReduceStockBySKU(ctx, sku, reduceBy)
+}
+
+func (prodMgr *ProductManager) Paginate(ctx context.Context, filter ProductPaginateFilter) ([]Product, error) {
+	if filter.Page <= 0 {
+		filter.Page = 1
+	}
+
+	if filter.PageSize <= 0 {
+		filter.PageSize = 10
+	}
+
+	return prodMgr.productRepo.Paginate(ctx, filter)
 }

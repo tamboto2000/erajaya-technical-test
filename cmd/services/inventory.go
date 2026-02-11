@@ -63,3 +63,14 @@ func (svc *InventoryService) UpdateProductBySKU(ctx context.Context, sku string,
 
 	return prod, err
 }
+
+func (svc *InventoryService) SearchProducts(ctx context.Context, filter product.ProductPaginateFilter) ([]product.Product, error) {
+	var prods []product.Product
+	err := failsafe.With(svc.limiter).Run(func() error {
+		var err error
+		prods, err = svc.productMgr.Paginate(ctx, filter)
+		return err
+	})
+
+	return prods, err
+}

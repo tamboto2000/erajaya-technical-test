@@ -4,6 +4,8 @@ import (
 	"context"
 	"database/sql"
 	"errors"
+	"fmt"
+	"strings"
 	"time"
 
 	"github.com/tamboto2000/erajaya-technical-test/common"
@@ -118,4 +120,65 @@ func (repo *ProductRepository) ReduceStockBySKU(ctx context.Context, sku string,
 	_, err := repo.db.ExecContext(ctx, q, reduceBy, sku)
 
 	return err
+}
+
+func (repo *ProductRepository) Paginate(ctx context.Context, filter product.ProductPaginateFilter) ([]product.Product, error) {
+	q := `SELECT id, sku, name, qty, price, created_at, updated_at
+        FROM products WHERE deleted_at IS NULL %s
+		ORDER BY created_at %s
+		LIMIT %d OFFSET %d`
+
+	var conds []string
+	var params []any
+	var paramCounter int
+
+	if filter.Name != "" {
+		paramCounter++
+		conds = append(conds, fmt.Sprintf(`name ILIKE '%%' || $%d || '%%'`, paramCounter))
+		params = append(params, filter.Name)
+	}
+
+	if filter.SKU != "" {
+		paramCounter++
+		conds = append(conds, fmt.Sprintf(`sku ILIKE '%%' || $%d || '%%'`, paramCounter))
+		params = append(params, filter.SKU)
+	}
+
+	condQ := strings.Join(conds, " OR ")
+	var order string
+	switch strings.ToLower(filter.Order) {
+	case "asc":
+		order = "ASC"
+
+	case "desc":
+		order = "DESC"
+
+	default:
+		order = "ASC"
+	}
+
+	q = fmt.Sprintf(q, fmt.Sprintf(" AND ( %s )", condQ), order, filter.PageSize, ((filter.Page - 1) * filter.PageSize))
+
+	var products []product.Product
+	rows, err := repo.db.QueryxContext(ctx, q, params...)
+	if err != nil {
+		return nil, err
+	}
+
+	defer rows.Close()
+
+	for rows.Next() {
+		var product product.Product
+		if err := rows.StructScan(&product); err != nil {
+			if errors.Is(err, sql.ErrNoRows) {
+				return nil, common.NewNotFoundError("no products is found")
+			}
+
+			return nil, err
+		}
+
+		products = append(products, product)
+	}
+
+	return products, nil
 }
